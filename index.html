@@ -1754,7 +1754,38 @@
             }
     
             createInfinityShape();
-             
+             // ========== تحديث الألوان حسب السمة الحالية ==========
+            function updateColors() {
+                // الحصول على اللون الحالي من المتغير CSS
+                const rootStyles = getComputedStyle(document.documentElement);
+                const themeColor = rootStyles.getPropertyValue('--gold-glow').trim();
+        
+                // تحويل اللون من hex إلى THREE.Color
+                let colorHex;
+                if (themeColor.startsWith('#')) {
+                    colorHex = parseInt(themeColor.replace('#', ''), 16);
+                } else if (themeColor.startsWith('rgb')) {
+                    // تحويل rgb إلى hex
+                    const rgb = themeColor.match(/\d+/g);
+                    if (rgb) {
+                        colorHex = (parseInt(rgb[0]) << 16) + (parseInt(rgb[1]) << 8) + parseInt(rgb[2]);
+                    } else {
+                        colorHex = 0xFFD700; // لون افتراضي
+                    }
+                } else {
+                    colorHex = 0xFFD700; // لون افتراضي
+                }
+        
+                currentThemeColor = colorHex;
+        
+                // تحديث ألوان الإنفينيتي
+                particles.children.forEach(child => {
+                    if (child.material) {
+                        child.material.color.setHex(currentThemeColor);
+                    }
+                });
+        
+            }
     
             // ========== إضافة الضوء ==========
             const ambientLight = new THREE.AmbientLight(0xFFD700, 0.3);
@@ -1969,7 +2000,25 @@
                 renderer.render(scene, camera);
             }
 
-                // ========== مراقبة تغيير السمات ==========
+                             // ========== مراقبة تغيير السمات ==========
+            function observeThemeChanges() {
+                // مراقبة تغييرات CSS
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                            updateColors();
+                        }
+                    });
+                });
+        
+                observer.observe(document.documentElement, {
+                    attributes: true,
+                    attributeFilter: ['style']
+                });
+        
+                // تحديث الألوان كل 2 ثانية تحسباً للتغييرات
+                setInterval(updateColors, 2000);
+            }
             
     
     
@@ -1984,6 +2033,7 @@
     
             // ========== بدء النظام ==========
             updateThemeColor(); // فحص اللون مع كل ثانية تحديث
+            updateColors(); // تطبيق الألوان الحالية
             observeThemeChanges(); // مراقبة تغييرات السمات
             animate();
     
