@@ -12,6 +12,7 @@
         /* ========================================= */
         :root {
             --gold-glow: #FFD700;
+            --glow-opacity: rgba(255, 215, 0, 0.5);
             --background-color: #000;
             --text-color: #F0F0F0;
             --sidebar-width: 280px;
@@ -38,7 +39,7 @@
             width: var(--sidebar-width);
             height: 200vh;
             background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
-            box-shadow: -5px 0 25px rgba(255, 215, 0, 0.2);
+            box-shadow: -5px 0 25px var(--glow-opacity);
             z-index: 1000;
             transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             border-left: 2px solid var(--gold-glow);
@@ -107,7 +108,8 @@
 
         .sidebar-toggle:hover {
             transform: scale(1.1);
-            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+            box-shadow: 0 0 25px var(--glow-opacity);
+            
         }
 
         .sidebar-menu {
@@ -238,7 +240,7 @@
 
         .theme-color.active {
             border-color: #fff;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            box-shadow: 0 0 10px var(--glow-opacity);
         }
 
         /* في قسم <style> أضف: */
@@ -258,7 +260,7 @@
             border-right: 2px solid var(--gold-glow);
             border-bottom: 2px solid var(--gold-glow);
             border-top: 0px solid var(--gold-glow);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px var(--glow-opacity);
             border-radius: 20px;
             overflow: hidden;
             gap: 0px; 
@@ -514,7 +516,7 @@
             border-right: 2px solid var(--gold-glow);
             border-bottom: 0px solid #FFD700;
             border-top: 2px solid var(--gold-glow);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px var(--glow-opacity);
             border-radius: 20px;
             bottom: 0px;
  
@@ -533,7 +535,7 @@
             border-right: 2px solid var(--gold-glow);
             border-bottom: 0px solid var(--gold-glow);
             border-top: 2px solid var(--gold-glow);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px var(--glow-opacity);
             border-radius: 20px;
             bottom: 0px;
 
@@ -637,7 +639,7 @@
             border-radius: 20px;
             border: 0px solid var(--gold-glow);
             border-left: 1px solid var(--gold-glow);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px var(--glow-opacity);
             position: relative;
             overflow: hidden;
         }
@@ -674,12 +676,10 @@
         }
 
         .time-segment {
-            background: linear-gradient(135deg, 
-                rgba(255, 215, 0, 0.1), 
-                rgba(255, 215, 0, 0.05));
+            background: rgba(255, 255, 255, 0.05);
             padding: 12px 20px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
+            border: 1px solid var(--gold-glow);
             min-width: 30px;
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
@@ -699,16 +699,13 @@
 
         .ampm-indicator {
             font-size: 0.8em;
-            background: linear-gradient(135deg, 
-                var(--gold-glow), 
-                #ff9900);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--gold-glow);
             background-clip: text;
             font-weight: 600;
             padding: 12px 20px;
             border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.5);
+            border: 1px solid var(--gold-glow);
             backdrop-filter: blur(5px);
         }
 
@@ -751,18 +748,18 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #00ff00;
+            background: var(--gold-glow);
             box-shadow: 0 0 10px #00ff00;
             animation: indicatorPulse 1.5s infinite;
         }
 
         .indicator-dot:nth-child(2) {
-            background: #ffff00;
+            background: var(--gold-glow);
             animation-delay: 0.3s;
         }        
 
         .indicator-dot:nth-child(3) {
-            background: #ff4444;
+            background: var(--gold-glow);
             animation-delay: 0.6s;
         }
 
@@ -839,7 +836,7 @@
             border-right: 2px solid var(--gold-glow);
             border-bottom: 0px solid #FFD700;
             border-top: 2px solid var(--gold-glow);
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 15px var(--glow-opacity);
             border-radius: 20px;
             bottom: 0px;
             left: -25px; 
@@ -909,7 +906,7 @@
             height: 80px;
             border: 3px solid transparent;
             border-radius: 50%;
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 15px var(--glow-opacity);
         }
         
         .loop-1 {
@@ -1020,7 +1017,7 @@
         .status-text {
             color: rgba(255, 215, 0, 0.7);
             font-size: 1.1em;
-            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            text-shadow: 0 0 5px var(--glow-opacity);
         }
         
         /* تأثيرات خاصة */
@@ -1155,30 +1152,6 @@
         </div>
         
         <div class="sidebar-menu">
-            <!-- خيار السمات -->
-            <div class="menu-item active" onclick="toggleSubmenu('themes')">
-                <div class="menu-icon">🎨</div>
-                <div class="menu-text">Themes</div>
-                <div class="menu-badge">10</div>
-            </div>
-            
-            <div class="submenu" id="themes-submenu">
-                <div class="theme-colors">
-                  <!-- السمات الأساسية -->
-                  <div class="theme-color active" style="background: linear-gradient(135deg, #FFD700, #8B7500);" onclick="changeTheme('gold')" title="ذهبي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #00BFFF, #0066CC);" onclick="changeTheme('blue')" title="أزرق"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #FF69B4, #8B008B);" onclick="changeTheme('pink')" title="وردي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #00FF7F, #008B45);" onclick="changeTheme('green')" title="أخضر"></div>
-        
-                  <!-- السمات الجديدة -->
-                  <div class="theme-color" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);" onclick="changeTheme('purple')" title="أرجواني"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #FF8C00, #FF4500);" onclick="changeTheme('orange')" title="برتقالي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #C0C0C0, #A9A9A9);" onclick="changeTheme('silver')" title="فضي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #40E0D0, #20B2AA);" onclick="changeTheme('turquoise')" title="تركوازي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #DC143C, #B22222);" onclick="changeTheme('crimson')" title="قرمزي"></div>
-                  <div class="theme-color" style="background: linear-gradient(135deg, #9400D3, #4B0082);" onclick="changeTheme('violet')" title="بنفسجي"></div>
-                </div>
-            </div>
 
             <div class="menu-item" id="micToggle">
                 <div class="menu-icon">🎤</div>
@@ -1306,6 +1279,22 @@
     </div>
 
     <script>
+      // وظيفة تحديث اللون من تطبيق MIT App Inventor
+    function updateThemeColor() {
+        try {
+            // جلب اللون من WebViewString (سيرسل التطبيق مثلاً #40e0d0)
+            let newColor = window.AppInventor.getWebViewString();
+            
+            if (newColor && newColor.length > 3) {
+                document.documentElement.style.setProperty('--gold-glow', newColor);
+                // تحديث الشفافية للتوهج
+                let glowColor = newColor + "4D"; // إضافة شفافية 30%
+                document.documentElement.style.setProperty('--glow-opacity', glowColor);
+            }
+        } catch (e) {
+            // في حال المتصفح العادي لا يفعل شيئاً
+        }
+    }
       
         // سكربت تحديث الوقت
         function updateTime() {
@@ -1418,63 +1407,7 @@
             }
         }
 
-        // دالة تغيير السمات
-        function changeTheme(theme) {
-            // إزالة النشاط من جميع الأزرار
-            document.querySelectorAll('.theme-color').forEach(item => {
-                item.classList.remove('active');
-            });
-            
-            // تفعيل الزر المحدد
-            event.currentTarget.classList.add('active');
-            
-            // تغيير الألوان حسب السمة المحددة
-            const root = document.documentElement;
-            // حفظ جميع الألوان في كائن
-            const themes = {
-                'gold': { glow: '#FFD700', accent: '#8B7500' },
-                'blue': { glow: '#00BFFF', accent: '#0066CC' },
-                'pink': { glow: '#FF69B4', accent: '#8B008B' },
-                'green': { glow: '#00FF7F', accent: '#008B45' },
-                'purple': { glow: '#9B59B6', accent: '#8E44AD' },
-                'orange': { glow: '#FF8C00', accent: '#FF4500' },
-                'silver': { glow: '#C0C0C0', accent: '#A9A9A9' },
-                'turquoise': { glow: '#40E0D0', accent: '#20B2AA' },
-                'crimson': { glow: '#DC143C', accent: '#B22222' },
-                'violet': { glow: '#9400D3', accent: '#4B0082' }
-            };
-            
-            if (themes[theme]) {
-                root.style.setProperty('--gold-glow', themes[theme].glow);
-                root.style.setProperty('--accent-color', themes[theme].accent);
-            }
 
-            // حفظ السمة في localStorage
-            localStorage.setItem('elite-spark-theme', theme);
-
-            setTimeout(() => {
-              // عرض رسالة تأكيد
-              
-              showNotification('تم تغيير السمة إلى ${getThemeName(theme)}');
-            }, 1000);
-        }
-        
-        // دالة للحصول على اسم السمة بالعربية
-        function getThemeName(theme) {
-            const names = {
-                'gold': 'ذهبي',
-                'blue': 'أزرق',
-                'pink': 'وردي',
-                'green': 'أخضر',
-                'purple': 'أرجواني',
-                'orange': 'برتقالي',
-                'silver': 'فضي',
-                'turquoise': 'تركوازي',
-                'crimson': 'قرمزي',
-                'violet': 'بنفسجي'
-            };
-            return names[theme] || theme;
-        }
 
         function openGoogleHomeDevices() {
             const modal = document.getElementById('google-home-modal');
@@ -1821,38 +1754,7 @@
             }
     
             createInfinityShape();
-                // ========== تحديث الألوان حسب السمة الحالية ==========
-            function updateColors() {
-                // الحصول على اللون الحالي من المتغير CSS
-                const rootStyles = getComputedStyle(document.documentElement);
-                const themeColor = rootStyles.getPropertyValue('--gold-glow').trim();
-        
-                // تحويل اللون من hex إلى THREE.Color
-                let colorHex;
-                if (themeColor.startsWith('#')) {
-                    colorHex = parseInt(themeColor.replace('#', ''), 16);
-                } else if (themeColor.startsWith('rgb')) {
-                    // تحويل rgb إلى hex
-                    const rgb = themeColor.match(/\d+/g);
-                    if (rgb) {
-                        colorHex = (parseInt(rgb[0]) << 16) + (parseInt(rgb[1]) << 8) + parseInt(rgb[2]);
-                    } else {
-                        colorHex = 0xFFD700; // لون افتراضي
-                    }
-                } else {
-                    colorHex = 0xFFD700; // لون افتراضي
-                }
-        
-                currentThemeColor = colorHex;
-        
-                // تحديث ألوان الإنفينيتي
-                particles.children.forEach(child => {
-                    if (child.material) {
-                        child.material.color.setHex(currentThemeColor);
-                    }
-                });
-        
-            }
+             
     
             // ========== إضافة الضوء ==========
             const ambientLight = new THREE.AmbientLight(0xFFD700, 0.3);
@@ -2068,24 +1970,7 @@
             }
 
                 // ========== مراقبة تغيير السمات ==========
-            function observeThemeChanges() {
-                // مراقبة تغييرات CSS
-                const observer = new MutationObserver(function(mutations) {
-                    mutations.forEach(function(mutation) {
-                        if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
-                            updateColors();
-                        }
-                    });
-                });
-        
-                observer.observe(document.documentElement, {
-                    attributes: true,
-                    attributeFilter: ['style']
-                });
-        
-                // تحديث الألوان كل 2 ثانية تحسباً للتغييرات
-                setInterval(updateColors, 2000);
-            }
+            
     
     
             // ========== معالجة تغيير الحجم ==========
@@ -2098,7 +1983,7 @@
             window.addEventListener('resize', handleResize);
     
             // ========== بدء النظام ==========
-            updateColors(); // تطبيق الألوان الحالية
+            updateThemeColor(); // فحص اللون مع كل ثانية تحديث
             observeThemeChanges(); // مراقبة تغييرات السمات
             animate();
     
